@@ -19,6 +19,15 @@ for more details.
      alt="Confine overview figure"
      style="float: left; margin-right: 10px;" />
 
+## Call Graph Extraction
+We have used an LLVM pass to create a call graph for musl-libc         
+which maps all the exported functions to system calls. We also used the
+gcc RTL and the egypt tool to create a call graph for glibc.
+We mainly rely on these two call graphs along with the functions imported from
+these two libraries in other applications and libraries to generate the list
+of required system calls.
+
+
 ## Paper for reference:
 Please consider citing our paper if you found our tool set useful.
 ```

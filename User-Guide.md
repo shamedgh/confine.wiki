@@ -4,30 +4,42 @@ This user guide has been prepared for use in the Software Security Summer
 School (SSSS20), but can be generally used to install and use Confine.
 
 
-## Call Function Graph Extraction
-We have used an LLVM pass to create a call function graph for musl-libc 
-which maps all the exported functions to system calls. We also used the 
-gcc RTL and the egypt tool to create a cfg for glibc.
-
 ## Container Profile Creation
 The main script in this repo is the createProfiles.py file which uses 
-previously created CFGs for musl-libc and glibc, along with a list of 
+previously created call graphs for musl-libc and glibc, along with a list of 
 images and creates respective SECCOMP profiles for each.
+
 -l: glibc callgraph
+
 -m: musl-libc callgraph
--f: glibc shared object
--n: musl-libc shared object
--i: input file containing JSON of images
+
+-i: input file containing JSON of images (more details provided below)
+
 -o: path to store binaries and libraries extracted from container
+
 -p: path to Docker default seccomp profile
+
 -r: path to store results (seccomp profiles created)
--g: path to special cases containers like golang ones
--c: path to other CFGs, in case there are any other libraries with CFGs 
+
+-g: path to special cases containers like golang ones (more details provided
+below)
+
+-c: path to other CFGs, in case there are any other libraries with call graphs
+(more details provided below)
+
 -d: debugging enabled or disabled
---finegrained: [Optional] Passing this argument enables the fine grained policy generation.
+
+-f: [Optional] glibc shared object
+
+-n: [Optional] musl-libc shared object
+
+--finegrained: [Optional] Passing this argument enables the fine grained
+policy generation. Using this feature is not advised, since it is under
+development.
+
 --allbinaries: [Optional] Passing this argument causes the extraction of all 
 binaries instead of only the ones run during the 30 seconds. This would cause 
-and extremely more conservative filter.
+an extremely more conservative filter.
 
 
 ```
