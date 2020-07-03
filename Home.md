@@ -1,6 +1,6 @@
 ***
 
-## <img src="images/about.png" alt="Confine overview figure" width=50 height=50 /> About Confine
+## <img src="images/about.png" alt="Confine overview figure" width=50 height=50 style="float:left; margin-bottom:-5px; margin-right: 1px;"/> About Confine
 While you can find a more complete and thorough description of how Confine
 works by reading our
 [paper](https://www3.cs.stonybrook.edu/~sghavamnia/papers/confine.raid20.pdf),
