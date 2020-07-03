@@ -72,7 +72,7 @@ need and see fit. The format for each image is as shown below::
 }
 ```
 **Note:** The only keys which are required for any item in the JSON file are
-enable, image-name and image-url. The rest are optional. Some Docker images
+*enable*, *image-name* and *image-url*. The rest are optional. Some Docker images
 need a set of options to run correctly. Such as passing configuration options
 or setting environment variables. Docker supports two types of arguments, one
 is for *options* which are used by Docker and the other is *args* which are
