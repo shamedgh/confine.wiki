@@ -10,16 +10,23 @@ we have summarized some of the most important points in this section.
 ***
 
 ## Installation Guide
+You can find the list of applications required to run Confine, along with
+their relevant installation commands in this section.
 [[Read more...|Installation-Guide]]
 
 ***
 
 ## User Guide
+The user guide provides a general overview of how to run different parts of
+the toolchain and to generate the results provided in the paper.
 [[Read more...|User-Guide]]
 
 ***
 
 ## Step-by-Step Guide
+We also provide a step-by-step guide which walks you through running Confine
+for a single Docker image, explaining what to expect in each of the program
+execution.
 [[Read more...|Step-by-Step-Guide]]
 
 ***
