@@ -24,30 +24,38 @@ images and creates respective SECCOMP profiles for each.
 -g: path to special cases containers like golang ones (more details provided
 below)
 
--c: path to other CFGs, in case there are any other libraries with call graphs
-(more details provided below)
 
 -d: debugging enabled or disabled
+
+--skip: [Optional] In case you set this option, the script will not run the
+analysis for previously run images which have their results inserted into the
+profile.results.csv file.
 
 -f: [Optional] glibc shared object
 
 -n: [Optional] musl-libc shared object
 
---finegrained: [Optional] Passing this argument enables the fine grained
+--finegrain: [Optional] Passing this argument enables the fine grained
 policy generation. Using this feature is not advised, since it is under
 development.
+
+--othercfgfolder: [Optional] In case you enable the fine grained analysis
+through setting --finegrain, you must set this option as well. This folder
+should contain the call graph for the other libraries used in the fine grained
+analysis.
 
 --allbinaries: [Optional] Passing this argument causes the extraction of all 
 binaries instead of only the ones run during the 30 seconds. This would cause 
 an extremely more conservative filter.
 
-`python3.7 createProfiles.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i images.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/ -c otherCfgs/ `
+`python3.7 createProfiles.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i images.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/ `
 
 -i: The input file is in the JSON format. The images.json provided in the 
 contains the images used for our paper. You can add or remove images as you 
 need and see fit. The format for each image is as shown below::
 ```
-"nginx": {
+{
+    "nginx": {
         "enable": "false",
         "image-name": "nginx",
         "image-url": "nginx",
@@ -61,17 +69,24 @@ need and see fit. The format for each image is as shown below::
         "dependencies": {},
         "id": "15"
     }
+}
 ```
+**Note:** The only keys which are required for any item in the JSON file are
+enable, image-name and image-url. The rest are optional. Some Docker images
+need a set of options to run correctly. Such as passing configuration options
+or setting environment variables. Docker supports two types of arguments, one
+is for *options* which are used by Docker and the other is *args* which are
+arguments passed directly to the application running in the container. 
+For example the **MySQL** Docker
+image must be run with the *options* below:
+`-e MYSQL_ROOT_PASSWORD=my-secret-pw`
+These options are typically specified in the image page on 
+[Docker Hub](https://hub.docker.com/).
+
 -g: If the container uses languages such as Golang and we have extracted system 
 calls which are required through a different mechanism such as CFG extraction 
 at the source code level, we can create a file named [imagename].syscalls and 
 place it in the path specified by -g.
-
--c: In cases there might be libraries which also provide wrappers for system 
-calls we can create the CFGs for these libraries as well and place them in 
-the folder specicified by this option. These CFGs will also be used in case 
-the optional --finegrained option is enabled and use them to create stricter 
-syscall policies.
 
 ## CVE Mapper
 In the evaluation section of our [paper](https://www3.cs.stonybrook.edu/~sghavamnia/papers/confine.raid20.pdf) 
