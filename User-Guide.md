@@ -97,9 +97,9 @@ as how effective our approach can be in limiting the attacker's capabilities.
 You can use the filterToCveProfile.py script to map the generated SECCOMP profile 
 to the mitigated CVEs.
 
-```
+`
 python3.7 filterProfileToCve.py -c cve.files/cveToStartNodes.csv.validated -f profile.report.details.csv -o results -v cve.files/cveToFile.json.type.csv --manualcvefile cve.files/cve.to.syscall.manual --manualtypefile cve.files/cve.to.vulntype.manual -d
-```
+`
 
 -c: Path to the file containing a map between each CVE and all the starting 
 nodes which can reach the vulnerable point in the kernel call graph
