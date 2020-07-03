@@ -1,4 +1,3 @@
-# Step by Step Guide to Harden the Nginx Docker Image
 
 In this page we will walk through the steps required to generate a Seccomp
 profile for the Nginx Docker image. 

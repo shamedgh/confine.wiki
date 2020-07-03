@@ -1,4 +1,3 @@
-# Confine User Guide
 
 This user guide has been prepared for use in the Software Security Summer
 School (SSSS20), but can be generally used to install and use Confine.
