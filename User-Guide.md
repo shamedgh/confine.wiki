@@ -41,10 +41,7 @@ development.
 binaries instead of only the ones run during the 30 seconds. This would cause 
 an extremely more conservative filter.
 
-
-```
-python3.7 createProfiles.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i images.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/ -c otherCfgs/ 
-```
+`python3.7 createProfiles.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i images.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/ -c otherCfgs/ `
 
 -i: The input file is in the JSON format. The images.json provided in the 
 contains the images used for our paper. You can add or remove images as you 
