@@ -23,7 +23,7 @@ the toolchain and to generate the results provided in the paper.
 
 ***
 
-## <img src="images/step-by-step.png" alt="step by step icon" width=50 height=50 style="float:left; margin-right: 1px;"/> Step-by-Step Guide
+## <img src="images/step-by-step.png" alt="step by step icon" width=60 height=50 style="float:left; margin-right: 1px;"/> Step-by-Step Guide
 We also provide a step-by-step guide which walks you through running Confine
 for a single Docker image, explaining what to expect in each of the program
 execution.
