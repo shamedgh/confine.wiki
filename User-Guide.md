@@ -98,7 +98,8 @@ You can use the filterToCveProfile.py script to map the generated SECCOMP profil
 to the mitigated CVEs.
 
 `
-python3.7 filterProfileToCve.py -c cve.files/cveToStartNodes.csv.validated -f profile.report.details.csv -o results -v cve.files/cveToFile.json.type.csv --manualcvefile cve.files/cve.to.syscall.manual --manualtypefile cve.files/cve.to.vulntype.manual -d
+python3.7 filterProfileToCve.py -c cve.files/cveToStartNodes.csv.validated -f
+results/profile.report.details.csv -o results -v cve.files/cveToFile.json.type.csv --manualcvefile cve.files/cve.to.syscall.manual --manualtypefile cve.files/cve.to.vulntype.manual -d
 `
 
 -c: Path to the file containing a map between each CVE and all the starting 
@@ -134,57 +135,3 @@ by running the createStats script.
 ```
 python3.7 createStats.py -r results/profile.report.csv -e results/profile.report.details.csv -i images.list -o stats/ -c cveToSyscall.csv -b output/
 ```
-
-## Syscall Extractor (Deprecated)
-The extractSysCalls python script is the main function which takes the name of 
-the required libc functions and the libc mapping file to create a seccomp 
-profile.
-
-```
-python3.7 extractSysCalls.py -f nginx.container.nginxbashwlibs -c callgraph.out
-```
-The required functions should be in the format of one function per line.
-The callgraph file should be in the format of one function call per line. e.g. 
-a->b.
-
-## Bash Scripts
-There are a couple of bash scripts used to extract information and binaries 
-from the container. The container should be running for these scripts to work.
-
-### copyAllBins.sh
-This script can be used to copy binaries from inside the container to the host. 
-This script takes two arguments. The first argument a file which has the binary 
-paths which should be copied from inside the container. The second argument 
-should be the path to store the extracted files.
-
-### copyAllBinsWithLibs.sh
-This script can be used to copy binaries along with their dependent libraries 
-from the container to the host. It also takes two arguments. The first argument 
-a file which has the binary paths which should be copied from inside the 
-container.
-
-### extractAllImportedFuncs.sh
-This script can be used to extract all the imported functions of ELF files. 
-The folder of the ELF files can be passed as the first argument. The output 
-file can be specified by the second argument.
-
-
-## Paper for reference:
-Please consider citing our paper if you found our tool set useful.
-```
-@inproceedings{confineraid20,
-year={2020},
-booktitle={Proceedings of the International Conference on Research in Attacks,
-Intrusions, and Defenses (RAID)},
-title={Confine: Automated System Call Policy Generation for Container Attack
-Surface Reduction},
-author={Ghavamnia, Seyedhamed and Palit, Tapti and Benameur, Azzedine and
-Polychronakis, Michalis}
-}
-```
-
-## Authors
-
-* **SeyedHamed Ghavamnia**
-* **Tapti Palit**
-
