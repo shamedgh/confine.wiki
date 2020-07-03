@@ -3,8 +3,15 @@
 This user guide has been prepared for use in the Software Security Summer
 School (SSSS20), but can be generally used to install and use Confine.
 
+There are three main sections in this guide.
 
-## Container Profile Creation
+1. Seccomp profile generation
+2. Interpreting profile generation results
+3. Mapping Seccomp profile to mitigated CVEs
+
+Each section has been described below.
+
+## 1. Seccomp profile generation
 The main script in this repo is the createProfiles.py file which uses 
 previously created call graphs for musl-libc and glibc, along with a list of 
 images and creates respective SECCOMP profiles for each.
@@ -88,7 +95,9 @@ calls which are required through a different mechanism such as CFG extraction
 at the source code level, we can create a file named [imagename].syscalls and 
 place it in the path specified by -g.
 
-## CVE Mapper
+## 2. Interpreting profile generation results
+
+## 3. Mapping Seccomp profile to mitigated CVEs
 In the evaluation section of our [paper](https://www3.cs.stonybrook.edu/~sghavamnia/papers/confine.raid20.pdf) 
 we have shown how hardening the container through applying our SECCOMP profiles 
 can mitigate previously disclosed Linux kernel CVEs. This can serve as a sign 
