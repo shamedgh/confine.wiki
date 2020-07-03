@@ -2,9 +2,9 @@
 In this page we will walk through the steps required to generate a Seccomp
 profile for the Nginx Docker image. 
 
-**NOTE: It is supposed that the [installation steps](Installation-Guide.md) have been 
+**NOTE: It is supposed that the [[installation steps|Installation-Guide]] have been 
 followed. Reading
-the [User Guide](User-Guide.md) prior to performing these steps is advised.**
+the [[User Guide|User-Guide]] prior to performing these steps is advised.**
 
 1. Change your current working directory the root of the respository.
 2. Create a customized JSON file to specifiy the Docker images you would like
@@ -54,7 +54,7 @@ Trying to delete non-existent container
 **c)** Then it will launch **sysdig** the third party tool used to identify
 binaries executed in our initial 60 seconds and the container. 
 *(For more details on why we do
-this please refer to the [About](About.md) page)*
+this please refer to the [[About|About]] page)*
 This will print the following line:
 ```
 Running sysdig multiple times. Run count: 0 from total: 1
