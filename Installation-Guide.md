@@ -1,4 +1,3 @@
-# Installation Guide
 
 Confine has been mainly developed in python. You need to install the packages
 described in the following section and initialize the repository before using
