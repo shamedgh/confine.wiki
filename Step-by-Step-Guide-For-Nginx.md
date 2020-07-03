@@ -3,7 +3,8 @@
 In this page we will walk through the steps required to generate a Seccomp
 profile for the Nginx Docker image. 
 
-**NOTE: It is supposed that the installation steps have been followed. Reading
+**NOTE: It is supposed that the [installation steps](Installation-Guide.md) have been 
+followed. Reading
 the [User Guide](User-Guide.md) prior to performing these steps is advised.**
 
 1. Change your current working directory the root of the respository.
