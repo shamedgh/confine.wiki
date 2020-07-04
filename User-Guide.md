@@ -135,33 +135,47 @@ and their CVEs are in a separate repository. You do not need to recreate those r
 ## 4. Useful Docker commands
 Run a container with the default Seccomp profile:
 
-`sudo docker run --name [any-name] -td [docker-image-name]`
+```sudo docker run --name [any-name] -td [docker-image-name]```
+
 example:
-`sudo docker run --name nginx-container -td nginx`
+
+```sudo docker run --name nginx-container -td nginx```
 
 Run a container *without* any Seccomp profile:
-`sudo docker run --name [any-name] --security-opt seccomp=unconfined -td [docker-image-name]`
+
+```sudo docker run --name [any-name] --security-opt seccomp=unconfined -td [docker-image-name]```
+
 example:
-`sudo docker run --name nginx-container-free --security-opt seccomp=unconfined -td nginx`
+
+```sudo docker run --name nginx-container-free --security-opt seccomp=unconfined -td nginx```
 
 Run a container with custome Seccomp profile:
-`sudo docker run --name [any-name] --security-opt seccomp=[path-to-seccomp-profile] -td [docker-image-name]`
+
+```sudo docker run --name [any-name] --security-opt seccomp=[path-to-seccomp-profile] -td [docker-image-name]```
+
 example:
-`sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx`
+
+```sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx```
 
 Connect to a running container instance and launch bash:
-`sudo docker exec -it [container-name] /bin/bash`
+
+```sudo docker exec -it [container-name] /bin/bash```
+
 example:
-`sudo docker exec -it nginx-container /bin/bash`
+
+```sudo docker exec -it nginx-container /bin/bash```
 
 View list of running containers:
-`sudo docker container ls -a`
+
+```sudo docker container ls -a```
 
 Kill a running container:
-`sudo docker kill [container-name]`
+
+```sudo docker kill [container-name]```
 
 Delete a container instance (Must be killed first):
-`sudo docker rm [container-name]`
+
+```sudo docker rm [container-name]```
 
 
 
