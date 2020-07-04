@@ -134,19 +134,13 @@ and their CVEs are in a separate repository. You do not need to recreate those r
 
 ## 4. Useful Docker commands
 Run a container with the default Seccomp profile:
-
 ```sudo docker run --name [any-name] -td [docker-image-name]```
-
 example:
-
 ```sudo docker run --name nginx-container -td nginx```
 
 Run a container *without* any Seccomp profile:
-
 ```sudo docker run --name [any-name] --security-opt seccomp=unconfined -td [docker-image-name]```
-
 example:
-
 ```sudo docker run --name nginx-container-free --security-opt seccomp=unconfined -td nginx```
 
 Run a container with custome Seccomp profile:
