@@ -133,7 +133,8 @@ their respective vulnerability type.
 and their CVEs are in a separate repository. You do not need to recreate those results.***
 
 ## 4. Useful Docker commands
-Run a container with the default Seccomp profile:
+
+**a) Run a container with the default Seccomp profile:**
 
 ```sudo docker run --name [any-name] -td [docker-image-name]```
 
@@ -141,7 +142,7 @@ example:
 
 ```sudo docker run --name nginx-container -td nginx```
 
-Run a container *without* any Seccomp profile:
+**b) Run a container *without* any Seccomp profile:**
 
 ```sudo docker run --name [any-name] --security-opt seccomp=unconfined -td [docker-image-name]```
 
@@ -149,7 +150,7 @@ example:
 
 ```sudo docker run --name nginx-container-free --security-opt seccomp=unconfined -td nginx```
 
-Run a container with custom Seccomp profile:
+**c) Run a container with custom Seccomp profile:**
 
 ```sudo docker run --name [any-name] --security-opt seccomp=[path-to-seccomp-profile] -td [docker-image-name]```
 
@@ -157,7 +158,7 @@ example:
 
 ```sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx```
 
-Connect to a running container instance and launch bash/sh/...:
+**d) Connect to a running container instance and launch bash/sh/...:**
 
 ```sudo docker exec -it [container-name] [any-shell]```
 
@@ -165,7 +166,7 @@ example:
 
 ```sudo docker exec -it nginx-container /bin/bash```
 
-Extract IP address of running container:
+**e) Extract IP address of running container:**
 
 ```docker  inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' [container-name]```
 
@@ -173,15 +174,15 @@ example:
 
 ```docker  inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nginx-container-hardened```
 
-View list of running containers:
+**f) View list of running containers:**
 
 ```sudo docker container ls -a```
 
-Kill a running container:
+**g) Kill a running container:**
 
 ```sudo docker kill [container-name]```
 
-Delete a container instance (Must be killed first):
+**h) Delete a container instance (Must be killed first):**
 
 ```sudo docker rm [container-name]```
 
