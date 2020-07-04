@@ -149,7 +149,7 @@ example:
 
 ```sudo docker run --name nginx-container-free --security-opt seccomp=unconfined -td nginx```
 
-Run a container with custome Seccomp profile:
+Run a container with custom Seccomp profile:
 
 ```sudo docker run --name [any-name] --security-opt seccomp=[path-to-seccomp-profile] -td [docker-image-name]```
 
@@ -157,13 +157,21 @@ example:
 
 ```sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx```
 
-Connect to a running container instance and launch bash:
+Connect to a running container instance and launch bash/sh/...:
 
-```sudo docker exec -it [container-name] /bin/bash```
+```sudo docker exec -it [container-name] [any-shell]```
 
 example:
 
 ```sudo docker exec -it nginx-container /bin/bash```
+
+Extract IP address of running container:
+
+```docker  inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' [container-name]```
+
+example:
+
+```docker  inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nginx-container-hardened```
 
 View list of running containers:
 
