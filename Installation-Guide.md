@@ -38,11 +38,3 @@ You can run the following command before starting and enabling the service.
 ```
 sudo systemctl unmask docker.service
 ```
-
-
-## Installation
-You must run the following commands before running the main application.
-```
-git submodule update --init --recursive
-./initialize.sh
-```
