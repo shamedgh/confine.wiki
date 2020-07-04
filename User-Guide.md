@@ -7,6 +7,7 @@ There are three main sections in this guide.
 1. Seccomp profile generation
 2. Interpreting profile generation results
 3. Mapping Seccomp profile to mitigated CVEs
+4. Useful Docker commands
 
 Each section has been described below.
 
@@ -130,6 +131,39 @@ their respective vulnerability type.
 
 ***Note: The scripts required to generate the mapping between the kernel functions 
 and their CVEs are in a separate repository. You do not need to recreate those results.***
+
+## 4. Useful Docker commands
+Run a container with the default Seccomp profile:
+
+`sudo docker run --name [any-name] -td [docker-image-name]`
+example:
+`sudo docker run --name nginx-container -td nginx`
+
+Run a container *without* any Seccomp profile:
+`sudo docker run --name [any-name] --security-opt seccomp=unconfined -td [docker-image-name]`
+example:
+`sudo docker run --name nginx-container-free --security-opt seccomp=unconfined -td nginx`
+
+Run a container with custome Seccomp profile:
+`sudo docker run --name [any-name] --security-opt seccomp=[path-to-seccomp-profile] -td [docker-image-name]`
+example:
+`sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx`
+
+Connect to a running container instance and launch bash:
+`sudo docker exec -it [container-name] /bin/bash`
+example:
+`sudo docker exec -it nginx-container /bin/bash`
+
+View list of running containers:
+`sudo docker container ls -a`
+
+Kill a running container:
+`sudo docker kill [container-name]`
+
+Delete a container instance (Must be killed first):
+`sudo docker rm [container-name]`
+
+
 
 ## Statistics Creator
 After running the createProfiles.py script we can generate different statistics 
