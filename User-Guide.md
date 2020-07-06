@@ -96,6 +96,67 @@ at the source code level, we can create a file named [imagename].syscalls and
 place it in the path specified by -g.
 
 ## 2. Interpreting profile generation results
+After you run the script to generate a Seccomp profile for your selected
+Docker image(s), multiple files are created in the folder you specified
+through the -r option (results by default). We will explain each file in this
+part.
+
+### Main Results
+There two files which hold summarized information regarding all the hardened
+containers. There is also a JSON file created for each Docker image hardened
+successfully, which holds the generated Seccomp profile.
+
+The Seccomp profile name follows the pattern:
+```
+[docker-image].seccomp.json
+```
+
+The summarized results are in:
+```
+profile.reports.csv
+profile.reports.details.csv
+```
+
+Each line in profile.reports.csv shows the following information:
+```
+image-id;image-name;was-able-to-launch;remained-launched;deprecated;number-of-filtered-system-calls;deprecated;deprecated;deprecated;hardened-successfully;deprecated;deprecated;deprecated;time-taken-to-harden;languages-used;deprecated
+```
+
+For example the following line can be read as follows:
+```
+15;nginx;True;True;False;154;0;118;171;True;;0;0;400.30435395240784;{'CCPP'};16
+```
+Nginx hardening status:
+
+a) ID: 15
+
+b) Launched successfully: True
+
+c) Did not die after launch: True
+
+d) Number of filtered system calls: 154
+
+e) Was hardened successfully: True
+
+f) Time taken to harden (seconds): 400.30
+
+g) Languages identified being used in container: C/C++
+
+The profile.reports.details.csv also reports the filtered system calls as
+well. This file is used in the mapping the system calls to their CVEs.
+(Explained in section 3).
+
+
+### Statistics
+There are three files which mainly contain statistics about the hardened
+containers. Such as the languages used in the Docker images used, the total
+number of successfully launched and hardened containers and the number of
+filtered system calls based on their category.
+
+These files are named container.language.stats.csv, container.stats.csv and
+syscall.categorized.csv.
+
+You do not need to interpret these files.
 
 ## 3. Mapping Seccomp profile to mitigated CVEs
 In the evaluation section of our [paper](https://www3.cs.stonybrook.edu/~sghavamnia/papers/confine.raid20.pdf) 
