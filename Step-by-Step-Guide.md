@@ -6,7 +6,7 @@ profile for the Nginx Docker image.
 followed. Reading
 the [[User Guide|User-Guide]] prior to performing these steps is advised.**
 
-1. Change your current working directory the root of the respository.
+1. Change your current working directory the root of the respository (/home/ubuntu/confine).
 2. Create a customized JSON file to specifiy the Docker images you would like
 to harden. You can name it as you like. We will use *myimages.json* as the
 name of this file. Change accordingly if you use anything else.
@@ -15,7 +15,7 @@ using your favorite text editor (e.g. vim, nano)
 ```
 {
     "nginx": {
-        "enable": "false",
+        "enable": "true",
         "image-name": "nginx",
         "image-url": "nginx"
     }
