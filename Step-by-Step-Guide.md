@@ -17,7 +17,8 @@ using your favorite text editor (e.g. vim, nano)
     "nginx": {
         "enable": "true",
         "image-name": "nginx",
-        "image-url": "nginx"
+        "image-url": "nginx",
+        "dependencies": {}
     }
 }
 ```
