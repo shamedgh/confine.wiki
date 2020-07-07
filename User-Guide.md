@@ -193,6 +193,22 @@ their respective vulnerability type.
 ***Note: The scripts required to generate the mapping between the kernel functions 
 and their CVEs are in a separate repository. You do not need to recreate those results.***
 
+### Interpreting the output
+After you run the script above a single file will be created named
+[results].container.csv. You can change the prefix through the -o option.
+Each line corresponds to a CVE mitigated in at least one of the Docker images
+provided in the profile.report.details.csv file.
+
+Line format:
+```
+cveid;system call names(can be more than one);cve-type(can be more than
+one);was-it-mitigated-by-the-default-seccomp-policies;number-of-docker-images-affected;
+name of docker images
+```
+```
+CVE-2015-8539;add_key, keyctl;Denial Of Service, Gain privileges;True;1;nginx
+```
+
 ## 4. Useful Docker commands
 
 **a) Run a container with the default Seccomp profile:**
