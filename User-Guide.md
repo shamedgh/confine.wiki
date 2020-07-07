@@ -5,14 +5,14 @@ School (SSSS20), but can be generally used to install and use Confine.
 There are three main sections in this guide.
 
 1. Seccomp profile generation
-2. Interpreting profile generation results
+2. Interpreting results
 3. Mapping Seccomp profile to mitigated CVEs
 4. Useful Docker commands
 
 Each section has been described below.
 
 ## 1. Seccomp profile generation
-The main script in this repo is the createProfiles.py file which uses 
+The main script in this repo is the confine.py file which uses 
 previously created call graphs for musl-libc and glibc, along with a list of 
 images and creates respective SECCOMP profiles for each.
 
@@ -55,7 +55,7 @@ analysis.
 binaries instead of only the ones run during the 30 seconds. This would cause 
 an extremely more conservative filter.
 
-`python3.7 createProfiles.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i images.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/ `
+`python3.7 confine.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i images.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/ `
 
 -i: The input file is in the JSON format. The images.json provided in the 
 contains the images used for our paper. You can add or remove images as you 
@@ -69,12 +69,9 @@ need and see fit. The format for each image is as shown below::
         "category": [
             "ApplicationInfrastructure"
         ],
-        "pull-count": 1960017377,
-        "official": true,
         "options": "",
         "args": "",
-        "dependencies": {},
-        "id": "15"
+        "dependencies": {}
     }
 }
 ```
@@ -95,7 +92,7 @@ calls which are required through a different mechanism such as CFG extraction
 at the source code level, we can create a file named [imagename].syscalls and 
 place it in the path specified by -g.
 
-## 2. Interpreting profile generation results
+## 2. Interpreting results
 After you run the script to generate a Seccomp profile for your selected
 Docker image(s), multiple files are created in the folder you specified
 through the -r option (results by default). We will explain each file in this
@@ -266,14 +263,15 @@ example:
 
 
 ## Statistics Creator
-After running the createProfiles.py script we can generate different statistics 
+After running the confine.py script we can generate different statistics 
 by running the createStats script.
 -r: Path to the main summarized results
 -e: Path to the detailed results
 -i: Path to the image list used (to extract extra information which might not exist in results)
 -o: path to store output
 -c: file specifying system call for each cve
--b: path to where binaries and libraries for all containers exist (this should be the same as -o in createProfiles.py)
+-b: path to where binaries and libraries for all containers exist (this should
+be the same as -o in confine.py)
 ```
 python3.7 createStats.py -r results/profile.report.csv -e results/profile.report.details.csv -i images.list -o stats/ -c cveToSyscall.csv -b output/
 ```
