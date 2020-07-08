@@ -10,7 +10,7 @@ the [[User Guide|User-Guide]] prior to performing these steps is advised.**
 
 ## Part 1 - Hardening a Docker image
 
-1. Change your current working directory the root of the respository (/home/ubuntu/confine).
+1. Change your current working directory to the root of the respository (/home/ubuntu/confine).
 2. Create a customized JSON file to specifiy the Docker images you would like
 to harden. You can name it as you like. We will use *myimages.json* as the
 name of this file. Change accordingly if you use anything else.
@@ -38,7 +38,7 @@ default.seccomp.json -r results/ -g go.syscalls/
 `
 
 The script will now start analyzing the Nginx Docker image. We will go through
-each step the script it performing and what it will output to the console in
+each step the script is performing and what it will output to the console in
 this section:
 
 **a)** The scripts prints the following line, showing it has started its analysis.
