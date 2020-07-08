@@ -32,9 +32,7 @@ Seccomp profile for Nginx.
 **Note: You must run the following command as root**
 
 `
-python3.7 confine.py -l libc-callgraphs/glibc.callgraph -m
-libc-callgraphs/musllibc.callgraph -i myimages.json -o output/ -p
-default.seccomp.json -r results/ -g go.syscalls/
+python3.7 confine.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i myimages.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/
 `
 
 The script will now start analyzing the Nginx Docker image. We will go through
@@ -188,14 +186,12 @@ container to see if any operation has become restricted. To do so:
 
 1. Launch the container using the generated Seccomp profile:
 ```
-sudo docker run --name nginx-container-hardened --security-opt
-seccomp=results/nginx.seccomp.json -td nginx
+sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx
 ```
 
 2. Extract the IP address of the running container:
 ```
-sudo docker inspect --format='{{range
-.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nginx-container-hardened
+sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nginx-container-hardened
 ```
 
 3. Fetch the default index page of Nginx from the host. Does it work?
@@ -244,11 +240,7 @@ profile
 to the mitigated CVEs.
 
 `
-python3.7 filterProfileToCve.py -c cve.files/cveToStartNodes.csv.validated -f
-results/profile.report.details.csv -o results -v
-cve.files/cveToFile.json.type.csv --manualcvefile
-cve.files/cve.to.syscall.manual --manualtypefile
-cve.files/cve.to.vulntype.manual -d
+python3.7 filterProfileToCve.py -c cve.files/cveToStartNodes.csv.validated -f results/profile.report.details.csv -o results -v cve.files/cveToFile.json.type.csv --manualcvefile cve.files/cve.to.syscall.manual --manualtypefile cve.files/cve.to.vulntype.manual
 `
 
 -c: Path to the file containing a map between each CVE and all the starting
