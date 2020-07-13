@@ -283,8 +283,8 @@ Finished validation. Container for image: nginx was hardened SUCCESSFULLY!
 In case you see the *Container for image: $$$ was hardened successfully!* it
 means that the Seccomp profile passed our validation steps.
 
-***IMPORTANT:*** If did not see the message above please ask for help from one
-of the panelists.
+***IMPORTANT: If you did not see the message above please ask for help from one
+of the panelists.***
 
 **i)** Finally analyzing the Nginx Docker image has finished and Confine prints
 the following line:
