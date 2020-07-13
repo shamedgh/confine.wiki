@@ -8,14 +8,132 @@ School (SSSS20).
 followed. Reading
 the [[User Guide|User-Guide]] prior to performing these steps is advised.**
 
+After you connect to the provided AWS instance, open a terminal and run the
+following commands.
+
+## Part 0 - Prerequisites
+
+### System Validation
+In this section we will run a command to validate you are running the correct
+kernel version required for completing the hands-on exercise.
+```
+uname -a
+```
+This should print a line which starts as follows:
+```
+Linux [hostname] 4.15.0-1054-aws #56-Ubuntu SMP
+```
+It is critical that you see the correct Linux kernel version which should be
+**4.15.0-1054-aws**.
+**Please use the raise your hand feature of your Cisco Webex to notify one of
+the panelists, if the version does NOT match.**
+
+### Working with Docker Commands
+Our system generates Seccomp profiles which can be used in launching Docker
+containers. In this section we will learn the basics of running and killing
+containers.
+All Docker commands should be run with sudo. We will switch to the root user
+for the rest of the tutorial using the following command:
+```
+sudo -s
+```
+
+1. View list of containers:
+```
+sudo docker container ls -a
+```
+The output will show a list of containers both running and killed. The format
+is as follows:
+```
+CONTAINER ID        IMAGE               COMMAND                  CREATED        STATUS              PORTS               NAMES
+```
+
+2. Launch a container with the default Seccomp policy:
+
+```
+sudo docker run --name [any-name] -td [docker-image-name]
+```
+
+example:
+
+```
+sudo docker run --name test1 -td nginx
+```
+
+3. Now let's view the list of containers again:
+
+```
+sudo docker container ls -a
+```
+
+The output will show a list of containers both running and killed. The format
+is as follows:
+
+```
+CONTAINER ID        IMAGE               COMMAND                  CREATED        STATUS              PORTS               NAMES
+[long hash]         nginx               "/docker-entrypoint.…"   2 seconds ago  Up 1 second         80/tcp              test1
+```
+
+4. If we try to launch another container with the same name we will get an
+error from Docker. So each container should have a unique name. Run the
+following command:
+
+```
+sudo docker run --name test1 -td nginx
+```
+
+You should get an error with the following format:
+```
+docker: Error response from daemon: Conflict. The container name
+"/test1" is already in use by container
+"[long hash]". You have to remove (or rename) that container to be able 
+to reuse that name.
+```
+
+5. Now we will kill the previously launched container.
+
+```
+sudo docker kill test1
+```
+
+6. Let's view the list of containers again.
+
+```
+sudo docker container ls -a
+```
+
+The output should be as follows:
+
+```
+CONTAINER ID        IMAGE               COMMAND                  CREATED            STATUS                              PORTS               NAMES
+[long hash]         nginx               "/docker-entrypoint.…"   [x] minutes ago    Exited(137) [x] seconds ago         80/tcp              test1
+```
+
+7. Now we will delete the previously launched container.
+
+```
+sudo docker rm test1
+```
+
 ## Part 1 - Hardening a Docker image
 
 1. Change your current working directory to the root of the respository (/home/ubuntu/confine).
-2. Create a customized JSON file to specifiy the Docker images you would like
-to harden. You can name it as you like. We will use *myimages.json* as the
-name of this file. Change accordingly if you use anything else.
-3. Write the following to the JSON file you created in the previous step, 
-using your favorite text editor (e.g. vim, nano)
+
+```
+cd /home/ubuntu/confine
+```
+
+2. Open a new file, name it as you like. We will use *myimages.json*. If you
+choose another name you need to change the rest of the commands accordingly.
+You can use your favorite text editor (vim, nano, emacs).
+
+```
+vim myimages.json
+```
+
+3. Copy the following (the text in the box) into 
+the file you opened.
+
 ```
 {
     "nginx": {
@@ -32,7 +150,7 @@ Seccomp profile for Nginx.
 **Note: You must run the following command as root**
 
 `
-python3.7 confine.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i myimages.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/
+sudo python3.7 confine.py -l libc-callgraphs/glibc.callgraph -m libc-callgraphs/musllibc.callgraph -i myimages.json -o output/ -p default.seccomp.json -r results/ -g go.syscalls/
 `
 
 The script will now start analyzing the Nginx Docker image. We will go through
@@ -165,6 +283,9 @@ Finished validation. Container for image: nginx was hardened SUCCESSFULLY!
 In case you see the *Container for image: $$$ was hardened successfully!* it
 means that the Seccomp profile passed our validation steps.
 
+***IMPORTANT:*** If did not see the message above please ask for help from one
+of the panelists.
+
 **i)** Finally analyzing the Nginx Docker image has finished and Confine prints
 the following line:
 ```
@@ -177,8 +298,17 @@ the following line:
 5. Now that we have generated the Seccomp profile, we can look into the
 results. Please check the output/nginx folder to see the binaries and libraries
 identified for nginx.
+
+```
+ls -lh ./output/nginx
+```
+
 Also look into results/ and view nginx.seccomp.json which has stored the
 generated Seccomp profile.
+
+```
+cat ./results/nginx.seccomp.json
+```
 
 ## Part 2 - Working with a hardened container
 In this part of the hands-on exercise, we would like to work with the hardened
@@ -186,12 +316,12 @@ container to see if any operation has become restricted. To do so:
 
 1. Launch the container using the generated Seccomp profile:
 ```
-sudo docker run --name nginx-container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx
+sudo docker run --name container-hardened --security-opt seccomp=results/nginx.seccomp.json -td nginx
 ```
 
 2. Extract the IP address of the running container:
 ```
-sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nginx-container-hardened
+sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' container-hardened
 ```
 
 3. Fetch the default index page of Nginx from the host. Does it work?
@@ -201,13 +331,13 @@ wget http://[IP-Address]
 
 4. Try connecting to the hardened container and run some commands.
 ```
-sudo docker exec -it nginx-container-hardened /bin/bash
+sudo docker exec -it container-hardened /bin/bash
 ```
 As you can see, this does not work. That's because /bin/bash was not
 identified as necessary for running the container.
 Now let's test with the sh shell.
 ```
-sudo docker exec -it nginx-container /bin/sh
+sudo docker exec -it container-hardened /bin/sh
 ```
 
 5. Now that we are inside the container let's see which commands work and
@@ -226,7 +356,7 @@ apt-get update
 
 ## Part 3 - Security benefit
 In this part we would like to explore the security benefits of applying a
-Seccomp filter such the one generated for Nginx.
+Seccomp filter like the one generated for Nginx.
 
 1. How many system calls can be filtered?
 ```
